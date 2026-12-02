@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_wisata_candi_2627_51/models/candi.dart';
 
+import '../screen/detail_screen.dart';
+
 class ItemCard extends StatelessWidget {
   //Todo 1
   final Candi candi;
@@ -9,40 +11,49 @@ class ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      //Todo 2
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadiusGeometry.circular(5),
-      ),
-      margin: EdgeInsets.all(4),
-      elevation: 1,
-      child: Column(
-        //Todo 3
-        children: [
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(15),
-              child: Image.asset(
-                candi.imageAsset,
-                width: double.infinity,
-                fit: BoxFit.cover,
+    //Todo 6
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => DetailScreen(candi: candi)),
+        );
+      },
+      child: Card(
+        //Todo 2
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(5),
+        ),
+        margin: EdgeInsets.all(4),
+        elevation: 1,
+        child: Column(
+          //Todo 3
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(15),
+                child: Image.asset(
+                  candi.imageAsset,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
-          ),
-          //Todo 4
-          Padding(
-            padding: const EdgeInsets.only(left: 16, top: 8),
-            child: Text(
-              candi.name,
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            //Todo 4
+            Padding(
+              padding: const EdgeInsets.only(left: 16, top: 8),
+              child: Text(
+                candi.name,
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
             ),
-          ),
-          //Todo 5
-          Padding(
-            padding: const EdgeInsets.only(left: 16, bottom: 8),
-            child: Text(candi.type, style: TextStyle(fontSize: 12)),
-          ),
-        ],
+            //Todo 5
+            Padding(
+              padding: const EdgeInsets.only(left: 16, bottom: 8),
+              child: Text(candi.type, style: TextStyle(fontSize: 12)),
+            ),
+          ],
+        ),
       ),
     );
   }
