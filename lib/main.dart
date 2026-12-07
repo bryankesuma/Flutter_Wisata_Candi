@@ -8,6 +8,7 @@ import 'package:flutter_wisata_candi_2627_51/screen/main_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screen/profile_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screen/search_screen.dart';
 import 'package:flutter_wisata_candi_2627_51/screen/sign_in_screen.dart';
+import 'package:flutter_wisata_candi_2627_51/screen/sign_up_screen.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -44,9 +45,18 @@ class MyApp extends StatelessWidget {
         ).copyWith(primary: Colors.deepPurple, surface: Colors.deepPurple[50]),
         useMaterial3: true,
       ),
-      // home: SignInScreen(),
+
+      // theme: ThemeData(
+      //   colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      // ),
+      // home: DetailScreen(candi: candiList[10]), // Example usage of DetailScreen with the first Candi
+      // home: ProfileScreen(),
+      // home: FavoriteScreen(),
       // home: HomeScreen(),
-      home: MainScreen(),
+      // home: SearchScreen(),
+      // home: MainScreen(),
+      // home: SignInScreen(),
+      home: SignUpScreen(),
     );
   }
 }

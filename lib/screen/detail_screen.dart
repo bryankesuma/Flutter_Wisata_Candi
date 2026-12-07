@@ -29,15 +29,14 @@ class DetailScreen extends StatelessWidget {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-        Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (_) => const ProfileScreen()),
-        );
-      },
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const ProfileScreen()),
+          );
+        },
 
-      child: const Icon(Icons.person),
-    ),
+        child: const Icon(Icons.person),
+      ),
 
       body: SingleChildScrollView(
         child: Column(
@@ -95,8 +94,13 @@ class DetailScreen extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        onPressed: () {},
-                        icon: Icon(Icons.favorite_border),
+                        onPressed: () {
+                          context.read<FavoriteProvider>().toggle(candi.name);
+                        },
+                        icon: Icon(
+                          isFav ? Icons.favorite : Icons.favorite_border,
+                          color: isFav ? Colors.red : null,
+                        ),
                       ),
                     ],
                   ),
@@ -207,6 +211,15 @@ class DetailScreen extends StatelessWidget {
           ],
         ),
       ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () {
+      //     Navigator.push(
+      //       context,
+      //       MaterialPageRoute(builder: (_) => const ProfileScreen()),
+      //     );
+      //   },
+      //   child: const Icon(icons.person),
+      // ),
     );
   }
 }
